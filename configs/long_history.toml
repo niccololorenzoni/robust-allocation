@@ -1,0 +1,39 @@
+# Seven asset classes since the late 1980s, through mutual funds that already existed then.
+name = "long_history"
+risk_free = "^IRX"
+end = "2026-11-30"
+every_months = 3
+cost_bps = 10
+simulations = 500
+benchmark = "1/N"
+primary = ["Markowitz", "Bayes-Stein", "Black-Litterman"]
+
+[assets]
+VFINX = "US equity"
+VTRIX = "International equity"
+FRESX = "US real estate"
+VUSTX = "Long Treasuries"
+VBMFX = "US aggregate bonds"
+VWESX = "Long corporate bonds"
+VWEHX = "High yield bonds"
+
+[rules]
+mean_days = 1260
+cov_days = 252
+gamma = 5.0
+max_weight = 0.40
+
+[strategies]
+"1/N" = { kind = "equal_weight" }
+"Inverse volatility" = { kind = "inverse_volatility" }
+"Minimum variance" = { kind = "minimum_variance", covariance = "ledoit_wolf" }
+"Markowitz" = { kind = "mean_variance", mean = "sample", covariance = "sample" }
+"Bayes-Stein" = { kind = "mean_variance", mean = "bayes_stein", covariance = "ledoit_wolf" }
+"Black-Litterman" = { kind = "mean_variance", mean = "black_litterman", covariance = "ledoit_wolf" }
+
+[subperiods]
+"Before May 2012" = ["1900-01-01", "2012-04-30"]
+"Since May 2012" = ["2012-05-01", "2100-01-01"]
+"Dot-com crash" = ["2000-04-01", "2002-09-30"]
+"Financial crisis" = ["2007-11-01", "2009-02-28"]
+"2022 bond losses" = ["2022-01-01", "2022-12-31"]
