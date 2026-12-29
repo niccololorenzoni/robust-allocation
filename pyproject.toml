@@ -13,7 +13,7 @@ dependencies = ["numpy>=1.26", "pandas>=2.1", "scipy>=1.11", "matplotlib>=3.8"]
 
 [project.optional-dependencies]
 yahoo = ["yfinance>=0.2.50"]
-dev = ["pytest>=8", "ruff>=0.6"]
+dev = ["pytest>=8", "ruff>=0.6", "scikit-learn>=1.4"]
 
 [project.scripts]
 robustalloc = "robustalloc.cli:main"

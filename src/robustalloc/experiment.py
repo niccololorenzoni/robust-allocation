@@ -48,10 +48,11 @@ def variants(config: Config) -> dict[str, tuple[Config, int]]:
     rules = config.rules
     out: dict[str, tuple[Config, int]] = {"base case": (config, 0)}
     for offset in range(1, config.every_months):
-        out[f"start {offset} month(s) later"] = (config, offset)
+        out[f"start {offset} month{'s' * (offset > 1)} later"] = (config, offset)
     for months in (1, 3, 6, 12):
         if months != config.every_months:
-            out[f"rebalance every {months} month(s)"] = (replace(config, every_months=months), 0)
+            label = "rebalance every month" if months == 1 else f"rebalance every {months} months"
+            out[label] = (replace(config, every_months=months), 0)
     for bps in (0, 25, 50):
         out[f"costs {bps} bps"] = (replace(config, cost_bps=bps), 0)
     for label, changes in {

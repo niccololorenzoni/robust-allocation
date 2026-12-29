@@ -1,0 +1,15 @@
+world,portfolio,loss,std_error
+normal returns,both estimated,1.308437,0.037916
+normal returns,only mean estimated,1.301315,0.037979
+normal returns,only covariance estimated,0.018198,0.000705
+normal returns,Ledoit-Wolf covariance,1.321093,0.038221
+normal returns,Bayes-Stein + Ledoit-Wolf,1.046002,0.027043
+normal returns,Black-Litterman + Ledoit-Wolf,0.629694,0.016617
+normal returns,equal weights,0.654632,0.000000
+resampled history,both estimated,1.484700,0.041636
+resampled history,only mean estimated,1.230628,0.034400
+resampled history,only covariance estimated,0.710517,0.031691
+resampled history,Ledoit-Wolf covariance,1.514756,0.042388
+resampled history,Bayes-Stein + Ledoit-Wolf,1.195553,0.033416
+resampled history,Black-Litterman + Ledoit-Wolf,0.765488,0.020926
+resampled history,equal weights,0.654632,0.000000

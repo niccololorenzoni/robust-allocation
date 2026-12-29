@@ -60,13 +60,13 @@ def loss_attribution(
                 "both estimated": loss(MEANS["sample"](history, sample, rules.gamma), sample),
                 "only mean estimated": loss(MEANS["sample"](history, cov, rules.gamma), cov),
                 "only covariance estimated": loss(mu, sample),
-                "ledoit_wolf covariance": loss(
+                "Ledoit-Wolf covariance": loss(
                     MEANS["sample"](history, shrunk, rules.gamma), shrunk
                 ),
-                "bayes_stein mean": loss(
+                "Bayes-Stein + Ledoit-Wolf": loss(
                     MEANS["bayes_stein"](history, shrunk, rules.gamma), shrunk
                 ),
-                "black_litterman mean": loss(
+                "Black-Litterman + Ledoit-Wolf": loss(
                     MEANS["black_litterman"](history, shrunk, rules.gamma), shrunk
                 ),
                 "equal weights": 100 * (best - utility(np.full(len(mu), 1 / len(mu)))),

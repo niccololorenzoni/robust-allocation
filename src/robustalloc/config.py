@@ -17,7 +17,7 @@ class Config:
     benchmark: str
     primary: list[str]  # strategies tested against the benchmark
     rules: Rules = field(default_factory=Rules)
-    risk_free: str = "^IRX"
+    risk_free: str | None = None  # column with an annual yield in percent
     start: str | None = None
     end: str | None = None
     every_months: int = 3
@@ -31,6 +31,7 @@ def load_config(path: str | Path) -> Config:
     """Load and check a configuration file."""
     with open(path, "rb") as file:
         raw = tomllib.load(file)
+    raw["risk_free"] = raw.get("risk_free") or None  # leave it out for zero cash returns
     raw["rules"] = Rules(**raw.get("rules", {}))
     config = Config(**raw)
     missing = {config.benchmark, *config.primary} - set(config.strategies)

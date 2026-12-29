@@ -1,0 +1,4 @@
+,difference,std_error,p_value,p_holm,deflated_sharpe
+Markowitz,-0.098838,0.106454,0.353171,1.000000,0.983346
+Bayes-Stein,-0.039722,0.100573,0.692873,1.000000,0.992457
+Black-Litterman,0.007632,0.055887,0.891383,1.000000,0.996111
