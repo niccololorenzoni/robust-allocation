@@ -46,5 +46,12 @@ def test_cash_uses_the_yield_of_the_day_before(market):
     out, cash = to_returns(prices, list("ABCD"), "yield")
     assert cash.iloc[4] == pytest.approx(4 / 100 / 252)
     np.testing.assert_allclose(out, returns.iloc[1:])
+    fixed, _ = to_returns(
+        prices,
+        list("ABCD"),
+        "yield",
+        corrections=[{"asset": "B", "date": out.index[9], "value": 0.5}],
+    )
+    assert fixed.iloc[9]["B"] == 0.5 and (fixed != out).sum().sum() == 1
     with pytest.raises(ValueError, match="Missing"):
         to_returns(prices, ["A", "Z"], "yield")

@@ -25,6 +25,7 @@ class Rules:
     cov_days: int = 252
     gamma: float = 5.0
     max_weight: float = 0.40
+    cov_step: int = 1  # covariances from sums of this many days (1 = daily returns)
 
 
 MEANS: dict[str, Callable] = {
@@ -60,7 +61,15 @@ def make_strategy(
 ) -> Strategy:
     """Build a strategy of one of these kinds:
     equal_weight, inverse_volatility, minimum_variance, mean_variance."""
-    cov_function = _find(COVARIANCES, covariance, "covariance")
+    estimator = _find(COVARIANCES, covariance, "covariance")
+    step = rules.cov_step
+
+    def cov_function(window: np.ndarray) -> np.ndarray:
+        if step == 1:
+            return estimator(window)
+        n = len(window) // step
+        return estimator(window[-n * step :].reshape(n, step, -1).sum(axis=1)) / step
+
     mean_function = _find(MEANS, mean, "mean")
 
     if kind == "equal_weight":

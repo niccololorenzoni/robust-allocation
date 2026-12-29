@@ -61,6 +61,7 @@ def variants(config: Config) -> dict[str, tuple[Config, int]]:
         "no maximum weight": {"max_weight": 1.0},
         "mean window 3 years": {"mean_days": 756},
         "covariance window 2 years": {"cov_days": 504},
+        "covariance from 5-day returns": {"cov_step": 5},
     }.items():
         out[label] = (replace(config, rules=replace(rules, **changes)), 0)
     return out

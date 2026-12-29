@@ -22,6 +22,7 @@ class Config:
     end: str | None = None
     every_months: int = 3
     cost_bps: float = 10.0
+    corrections: list[dict] = field(default_factory=list)  # asset, date, value, reason
     subperiods: dict[str, list[str]] = field(default_factory=dict)
     simulations: int = 500
 

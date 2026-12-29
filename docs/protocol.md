@@ -44,4 +44,7 @@ Inverse volatility and minimum variance are shown for context and are not tested
 
 ## Deviations
 
-None so far.
+Both were decided after checking the data and **before** running any backtest on them.
+
+1. **Four daily returns corrected.** Yahoo's adjusted prices miss two year-end distributions of VTRIX (29 December 1987: −39.7%; 29 December 1988: −12.6%), while no other fund moved that day by a comparable amount. The true distributions are not in the source, so both returns are set to zero; the error left is about one ordinary day's move. For VUSTX a distribution of $0.632 is dated 31 December 1992, but the price fell on 11 December: it is moved to that day. The corrections are listed in the configuration file.
+2. **One sensitivity check added.** High-yield bond prices adjust slowly: the fund's price is unchanged on 42% of days, and its volatility is 4.7% from daily returns against 7.0% from monthly ones. Daily covariances therefore understate its risk. The base case stays as planned; a check with 5-day returns is added.

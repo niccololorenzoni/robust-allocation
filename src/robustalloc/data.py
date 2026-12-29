@@ -44,11 +44,13 @@ def to_returns(
     risk_free: str | None,
     start: str | None = None,
     end: str | None = None,
+    corrections: list[dict] | None = None,
 ) -> tuple[pd.DataFrame, pd.Series]:
     """Daily returns on the days when every asset has a price, and the daily cash return.
 
     ``risk_free`` is a column with an annual yield in percent. The yield known the day
-    before is used, so cash returns contain no future information.
+    before is used, so cash returns contain no future information. ``corrections`` replace
+    single wrong returns: each one has an ``asset``, a ``date`` and a ``value``.
     """
     missing = [name for name in assets if name not in prices]
     if missing:
@@ -57,6 +59,11 @@ def to_returns(
     if (clean <= 0).any().any():
         raise ValueError("Prices must be positive")
     returns = clean.pct_change().iloc[1:]
+    for item in corrections or []:
+        day = pd.Timestamp(item["date"])
+        if day not in returns.index or item["asset"] not in returns:
+            raise ValueError(f"Correction does not match the data: {item}")
+        returns.loc[day, item["asset"]] = item["value"]
     if risk_free is None:
         cash = pd.Series(0.0, returns.index)
     else:

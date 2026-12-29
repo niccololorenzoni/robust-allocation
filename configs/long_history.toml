@@ -8,6 +8,14 @@ simulations = 500
 benchmark = "1/N"
 primary = ["Markowitz", "Bayes-Stein", "Black-Litterman"]
 
+# Distributions missing or misdated in the source: see docs/protocol.md, "Deviations"
+corrections = [
+    { asset = "VTRIX", date = "1987-12-29", value = 0.0, reason = "missing distribution" },
+    { asset = "VTRIX", date = "1988-12-29", value = 0.0, reason = "missing distribution" },
+    { asset = "VUSTX", date = "1992-12-11", value = 0.0041, reason = "distribution dated 31 Dec" },
+    { asset = "VUSTX", date = "1992-12-31", value = -0.0010, reason = "distribution dated 31 Dec" },
+]
+
 [assets]
 VFINX = "US equity"
 VTRIX = "International equity"
