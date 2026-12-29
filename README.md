@@ -21,7 +21,7 @@ Out of sample from January 1992 to November 2026, rebalanced every three months,
 2. **Corrections do help the optimiser.** Black-Litterman beats plain Markowitz in all 16 variants tested, and Bayes-Stein does too.
 3. **Expected returns are the weak point.** In simulations where the truth is known, using estimated means alone costs 1.2–1.3% of utility a year; estimated covariances alone cost 0.0–0.7%, depending on how returns are simulated. Black-Litterman recovers about half of the total loss.
 4. **A good recent decade is not proof.** Since May 2012 Black-Litterman has a higher Sharpe ratio than 1/N (0.56 against 0.49). In the 20 years before it does not (0.65 against 0.69).
-5. **Lower risk, not higher return, did best on risk-adjusted terms.** Minimum variance, shown only for context, has a Sharpe ratio of 0.66 with a largest loss of 18%. It was not one of the planned tests, and it held mostly bonds during a long fall in interest rates.
+5. **Lower risk, not higher return, did best on risk-adjusted terms.** Minimum variance, shown only for context, has a Sharpe ratio of 0.66 with a largest loss of 18%. It was not one of the planned tests. It also held mostly bonds during a long fall in interest rates, with 40% in high-yield bonds, whose risk daily prices understate.
 
 ![Utility lost to estimation error](results/long_history/attribution.png)
 
